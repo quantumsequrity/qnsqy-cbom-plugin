@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "qnsqy-cbom",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Finds where classical cryptography is used in your files, says what to use instead, and writes a CBOM and a post-quantum migration plan. Offline and open source.",
   "author": {
     "name": "Quantum Sequrity, Inc.",
@@ -28,7 +28,7 @@
       "interface": {
         "displayName": "qnsqy-cbom",
         "shortDescription": "Find classical cryptography",
-        "longDescription": "Find out where classical cryptography is being used in your systems, and what to use instead. For developers, security teams and auditors who have to move to post-quantum cryptography.\n\nWith this plugin the model works with qnsqy-cbom, the open-source CBOM tool of Quantum Sequrity. It scans a folder on your device, explains each finding with the file and the line, writes a Cryptography Bill of Materials (CBOM) in CycloneDX, and makes a plan for the move to ML-KEM, ML-DSA and SLH-DSA.\n\nAsk for:\n- a scan of a project, a server, a container image or an archive\n- what is weak today, and what a quantum computer breaks\n- a migration plan that fits the years that your data has to stay secret\n- what is not on the CNSA 2.0 list\n- what is new since the last scan\n\nThe program works fully offline, changes nothing in the files that it reads, and never writes key material to its output. It runs on Linux, on 64-bit Intel, AMD and ARM, and you install it yourself, for example with: npm install --global qnsqy-cbom. No findings is not proof that no cryptography is present, and a result is not a certification.",
+        "longDescription": "Find out where classical cryptography is being used in your systems, and what to use instead. For developers, security teams and auditors who have to move to post-quantum cryptography.\n\nWith this plugin the model works with qnsqy-cbom, the open-source CBOM tool of Quantum Sequrity. It scans a folder on your device, explains each finding with the file and the line, writes a Cryptography Bill of Materials (CBOM) in CycloneDX, and makes a plan for the move to ML-KEM, ML-DSA and SLH-DSA.\n\nAsk for:\n- a scan of a project, a server, a container image or an archive\n- what is weak today, and what a quantum computer breaks\n- a migration plan that fits the years that your data has to stay secret\n- what is not on the CNSA 2.0 list\n- what is new since the last scan\n\nThe program works fully offline, changes nothing in the files that it reads, and never writes key material to its output. It runs on Linux, on 64-bit Intel, AMD and ARM, and you install it yourself: https://github.com/quantumsequrity/qnsqy-cbom#install No findings is not proof that no cryptography is present, and a result is not a certification.",
         "developerName": "Quantum Sequrity, Inc.",
         "category": "Security",
         "capabilities": [

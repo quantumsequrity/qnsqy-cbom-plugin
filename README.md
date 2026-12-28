@@ -4,28 +4,12 @@
 
 This plugin teaches an AI agent to work with [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom), the open-source CBOM tool of Quantum Sequrity. The agent scans a folder on your device, explains each finding with the file and the line, writes a Cryptography Bill of Materials (CBOM) in CycloneDX, and makes a plan for the move to post-quantum cryptography such as ML-KEM, ML-DSA and SLH-DSA.
 
-## 1. Install the program
+## 1. What you need
 
-qnsqy-cbom runs on Linux, on 64-bit Intel, AMD and ARM. The shortest way, with Node.js 18 or newer:
+* **The program:** [qnsqy-cbom](https://github.com/quantumsequrity/qnsqy-cbom#install), on Linux, on 64-bit Intel, AMD and ARM. You install it yourself, once.
+* **This plugin:** in Claude Code, `/plugin install qnsqy-cbom --marketplace quantumsequrity/qnsqy-cbom-plugin`. For Codex, Gemini CLI and Antigravity: [how to add it](https://github.com/quantumsequrity/qnsqy-cbom/blob/main/docs/AI-AGENTS.md#the-plugin). Any other agent that reads skills can use the folder [`skills/qnsqy-cbom`](skills/qnsqy-cbom).
 
-```sh
-npm install --global qnsqy-cbom
-```
-
-There are also packages for apt, dnf, zypper and Homebrew: [all ways to install it](https://github.com/quantumsequrity/qnsqy-cbom#install).
-
-## 2. Add the plugin to your agent
-
-| Agent | Commands |
-|---|---|
-| Claude Code | `claude plugin marketplace add quantumsequrity/qnsqy-cbom-plugin`<br>`claude plugin install qnsqy-cbom@qnsqy-cbom` |
-| Codex | `codex plugin marketplace add quantumsequrity/qnsqy-cbom-plugin`<br>`codex plugin add qnsqy-cbom@qnsqy-cbom` |
-| Gemini CLI | `gemini extensions install https://github.com/quantumsequrity/qnsqy-cbom-plugin` |
-| Antigravity | `agy plugin install https://github.com/quantumsequrity/qnsqy-cbom-plugin` |
-
-Any other agent that reads skills can use the folder [`skills/qnsqy-cbom`](skills/qnsqy-cbom).
-
-## 3. Ask
+## 2. Ask
 
 * "Scan this project. Where is classical cryptography being used?"
 * "Which findings are broken today, without a quantum computer? Show the file and the line."
