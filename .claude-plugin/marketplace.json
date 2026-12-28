@@ -1,0 +1,9 @@
+{
+  "name": "qnsqy-cbom",
+  "description": "qnsqy-cbom, the open-source CBOM tool of Quantum Sequrity, for AI agents.",
+  "owner": {
+    "name": "Quantum Sequrity, Inc.",
+    "email": "support@quantumsequrity.com"
+  },
+  "plugins": [{ "name": "qnsqy-cbom", "source": "./" }]
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "qnsqy-cbom",
+  "version": "1.0.0",
+  "description": "Finds where classical cryptography is used in your files, says what to use instead, and writes a CBOM and a post-quantum migration plan. Offline and open source.",
+  "author": {
+    "name": "Quantum Sequrity, Inc.",
+    "email": "support@quantumsequrity.com",
+    "url": "https://quantumsequrity.com"
+  },
+  "homepage": "https://github.com/quantumsequrity/qnsqy-cbom",
+  "repository": "https://github.com/quantumsequrity/qnsqy-cbom-plugin",
+  "license": "Apache-2.0",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "cbom",
+    "cryptography",
+    "post-quantum",
+    "pqc",
+    "cyclonedx",
+    "ml-kem",
+    "ml-dsa",
+    "cnsa-2.0",
+    "security"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "qnsqy-cbom",
+        "shortDescription": "Find classical cryptography in your files and plan the move to post-quantum.",
+        "developerName": "Quantum Sequrity, Inc.",
+        "category": "Security",
+        "websiteURL": "https://github.com/quantumsequrity/qnsqy-cbom",
+        "privacyPolicyURL": "https://quantumsequrity.com/privacy",
+        "termsOfServiceURL": "https://quantumsequrity.com/terms",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}
