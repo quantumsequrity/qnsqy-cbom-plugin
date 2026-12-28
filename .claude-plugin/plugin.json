@@ -12,7 +12,7 @@
   "repository": "https://github.com/quantumsequrity/qnsqy-cbom-plugin",
   "documentationUrl": "https://github.com/quantumsequrity/qnsqy-cbom/blob/main/docs/GUIDE.md",
   "supportUrl": "https://github.com/quantumsequrity/qnsqy-cbom/issues",
-  "privacyPolicyUrl": "https://quantumsequrity.com/privacy",
+  "privacyPolicyUrl": "https://github.com/quantumsequrity/qnsqy-cbom-plugin/blob/main/PRIVACY.md",
   "license": "Apache-2.0",
   "keywords": ["cbom", "cryptography", "post-quantum", "pqc", "cyclonedx", "ml-kem", "ml-dsa", "cnsa-2.0", "security"]
 }

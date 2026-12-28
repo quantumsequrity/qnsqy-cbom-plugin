@@ -41,6 +41,6 @@ Any other agent that reads skills can use the folder [`skills/qnsqy-cbom`](skill
 
 ## Help
 
-Questions and problems: [issues](https://github.com/quantumsequrity/qnsqy-cbom/issues) or support@quantumsequrity.com. Security: security@quantumsequrity.com. [Privacy](https://quantumsequrity.com/privacy).
+Questions and problems: [issues](https://github.com/quantumsequrity/qnsqy-cbom/issues) or support@quantumsequrity.com. Security: security@quantumsequrity.com. [Privacy](PRIVACY.md).
 
 Apache-2.0

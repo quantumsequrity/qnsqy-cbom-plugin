@@ -31,7 +31,7 @@
         "developerName": "Quantum Sequrity, Inc.",
         "category": "Security",
         "websiteURL": "https://github.com/quantumsequrity/qnsqy-cbom",
-        "privacyPolicyURL": "https://quantumsequrity.com/privacy",
+        "privacyPolicyURL": "https://github.com/quantumsequrity/qnsqy-cbom-plugin/blob/main/PRIVACY.md",
         "termsOfServiceURL": "https://quantumsequrity.com/terms",
         "logo": "./assets/logo.png"
       }
