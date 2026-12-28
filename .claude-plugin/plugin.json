@@ -1,7 +1,7 @@
 {
   "name": "qnsqy-cbom",
   "displayName": "qnsqy-cbom",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Finds where classical cryptography is used in your files, says what to use instead, and writes a CBOM and a post-quantum migration plan. Offline and open source.",
   "author": {
     "name": "Quantum Sequrity, Inc.",

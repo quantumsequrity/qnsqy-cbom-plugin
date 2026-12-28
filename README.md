@@ -33,17 +33,6 @@ Any other agent that reads skills can use the folder [`skills/qnsqy-cbom`](skill
 * "Is every algorithm here on the CNSA 2.0 list?"
 * "Compare last month's CBOM with today's. What is new?"
 
-## The tools inside the program
-
-qnsqy-cbom also has a server for AI agents (MCP) built in. With it the agent can read only the folder that you name, and nothing else. This is optional:
-
-```sh
-claude mcp add qnsqy-cbom -- qnsqy-cbom mcp --root /srv/app
-codex mcp add qnsqy-cbom -- qnsqy-cbom mcp --root /srv/app
-```
-
-[More about the server, and the settings for other agents](https://github.com/quantumsequrity/qnsqy-cbom/blob/main/docs/AI-AGENTS.md)
-
 ## What the plugin runs, sends and fetches
 
 * **Runs:** the plugin itself holds only instructions: one skill, without scripts or hooks. The agent runs the program `qnsqy-cbom` that you installed. It reads the files that you name and changes nothing in them. Results are written as new files, and a file that exists is not replaced.

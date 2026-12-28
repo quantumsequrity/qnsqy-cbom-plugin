@@ -11,7 +11,6 @@ description: Finds where classical and weak cryptography is used in files, serve
 
 1. Run `qnsqy-cbom --version`. If the command is missing, install nothing yourself. Show the user https://github.com/quantumsequrity/qnsqy-cbom#install and wait for them.
 2. Settle the place to scan: the project that is open, or the path that the user names. Ask before you scan a whole home folder or the whole system.
-3. If the tools of a server named `qnsqy-cbom` are connected (`scan_files`, `read_result`, `plan_migration`, `assess_cbom`, `compare_cboms`, `validate_document`), use them in place of the commands below. They read only the folders that the user allowed.
 
 ## Scan
 
