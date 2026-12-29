@@ -17,9 +17,9 @@ Your own tools for searching and reading files are enough. This work needs no ot
 
 ## 1. The search
 
-1. List the files by name. See what the project holds: programming languages, settings of servers and services, certificates, lists of dependencies. Leave out of all searches: files with secrets, hidden files and folders (step 3 has the exceptions), folders of third-party code, build results and minified files. Note what you left out.
+1. List the files by name. See what the project holds: programming languages, settings of servers and services, certificates, lists of dependencies. Leave out of all searches: files with secrets, hidden files and folders (step 3 has the exceptions), folders of third-party code, generated files and minified files. Note what you left out.
 2. Search with every numbered pattern of the page [what to search for](references/search-patterns.md), in their order. Ask for the file names and the number of hits first, then only for the matched words with their line numbers. When a pattern hits very often, take folder after folder. When the user asks about one thing only, the patterns for it are enough.
-3. Of the hidden files and folders, those whose name begins with a dot, search only the ones that build and deliver the project: those of GitHub Actions, GitLab CI, CircleCI, Buildkite, Drone, Woodpecker, Travis CI and GoReleaser. All others stay out, also when your search tool looks into them by itself, unless the user names one that holds no secrets. If your search skips files that the version control ignores, say so in the answer.
+3. Of the hidden files and folders, those whose name begins with a dot, search only the pipelines that test and deliver the project: those of GitHub Actions, GitLab CI, CircleCI, Buildkite, Drone, Woodpecker, Travis CI and GoReleaser. All others stay out, also when your search tool looks into them by itself, unless the user names one that holds no secrets. If your search skips files that the version control ignores, say so in the answer.
 4. Next, read each place, and in program code the lines around it, but not a line whose name says that its value is a secret. In a file of settings, look first at the names on the lines with a hit, with the last pattern of the page. Settle four things for each algorithm:
    * the algorithm, with its key size, curve, mode or hash, as far as the file says it. In a file of settings, the size can stand on a line of its own: the page has a pattern for it
    * what it does there: key exchange, encryption, signature, checksum, hashing of passwords
@@ -49,7 +49,7 @@ Give the steps in the order of the groups. Inside a group, begin with what other
 
 The years need two numbers: how long the data has to stay secret, and how long the migration may take. If the user has not said them, give the steps first and ask at the end. Then work it out like this:
 
-* This year plus the years of the migration is the last year in which data is written under the old algorithms. Add the years of secrecy. The result is the year until which that data has to stay secret.
+* This year plus the years of the migration is the last year in which data is written under the old algorithms. That year plus the years of secrecy is the year until which that data has to stay secret.
 * That year is compared with 2035, the year after which NIST no longer allows RSA and elliptic curves, or with a year that the user names. If it is later, say by how many years.
 * 2035, or the year of the user, minus the years of secrecy is the year by which the migration has to be finished. If that year has passed, data that is recorded today has to stay secret for longer than the old algorithms are allowed.
 

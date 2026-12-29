@@ -91,7 +91,7 @@ Two properties carry the result. `qnsqy-cbom:quantum` stands on each algorithm a
         "assetType": "algorithm",
         "algorithmProperties": { "primitive": "key-agree", "curve": "X25519", "cryptoFunctions": ["keyderive"], "nistQuantumSecurityLevel": 0 }
       },
-      "evidence": { "occurrences": [{ "location": "deploy/web-server", "line": 12 }] },
+      "evidence": { "occurrences": [{ "location": "infra/web-server", "line": 12 }] },
       "properties": [
         { "name": "qnsqy-cbom:quantum", "value": "vulnerable" },
         { "name": "qnsqy-cbom:finding", "value": "quantum/harvest-now-decrypt-later [high] A quantum computer breaks X25519, and recorded data can be opened later. Move to ML-KEM (FIPS 203), for example in the hybrid X25519MLKEM768." }
@@ -105,7 +105,7 @@ Two properties carry the result. `qnsqy-cbom:quantum` stands on each algorithm a
         "assetType": "algorithm",
         "algorithmProperties": { "primitive": "ae", "parameterSetIdentifier": "256", "mode": "gcm", "cryptoFunctions": ["encrypt", "decrypt"], "nistQuantumSecurityLevel": 5 }
       },
-      "evidence": { "occurrences": [{ "location": "deploy/web-server", "line": 11 }] },
+      "evidence": { "occurrences": [{ "location": "infra/web-server", "line": 11 }] },
       "properties": [{ "name": "qnsqy-cbom:quantum", "value": "resistant" }]
     },
     {
@@ -116,7 +116,7 @@ Two properties carry the result. `qnsqy-cbom:quantum` stands on each algorithm a
         "assetType": "protocol",
         "protocolProperties": { "type": "tls", "version": "1.0" }
       },
-      "evidence": { "occurrences": [{ "location": "deploy/web-server", "line": 10 }] },
+      "evidence": { "occurrences": [{ "location": "infra/web-server", "line": 10 }] },
       "properties": [
         { "name": "qnsqy-cbom:finding", "value": "weak/protocol-version [high] TLS 1.0 is a retired version (RFC 8996). Use TLS 1.3." }
       ]
@@ -135,7 +135,7 @@ Two properties carry the result. `qnsqy-cbom:quantum` stands on each algorithm a
           ]
         }
       },
-      "evidence": { "occurrences": [{ "location": "deploy/web-server", "line": 10 }] }
+      "evidence": { "occurrences": [{ "location": "infra/web-server", "line": 10 }] }
     },
     {
       "type": "cryptographic-asset",
@@ -145,7 +145,7 @@ Two properties carry the result. `qnsqy-cbom:quantum` stands on each algorithm a
         "assetType": "related-crypto-material",
         "relatedCryptoMaterialProperties": { "type": "private-key" }
       },
-      "evidence": { "occurrences": [{ "location": "deploy/keys/receipts" }] }
+      "evidence": { "occurrences": [{ "location": "infra/keys/receipts" }] }
     },
     {
       "type": "cryptographic-asset",
@@ -155,7 +155,7 @@ Two properties carry the result. `qnsqy-cbom:quantum` stands on each algorithm a
         "assetType": "certificate",
         "certificateProperties": { "subjectName": "CN=Example Shop", "notValidAfter": "2031-01-01T00:00:00Z", "signatureAlgorithmRef": "rsa-2048-signature", "certificateFormat": "X.509" }
       },
-      "evidence": { "occurrences": [{ "location": "deploy/certificates/shop", "line": 1 }] }
+      "evidence": { "occurrences": [{ "location": "infra/certificates/shop", "line": 1 }] }
     }
   ],
   "dependencies": [

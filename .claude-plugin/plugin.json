@@ -1,7 +1,7 @@
 {
   "name": "qnsqy-cbom",
   "displayName": "qnsqy-cbom",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Open-source plugin (Apache 2.0 license) that finds where classical cryptography is used in your project and names the NIST standardized algorithm to move to. It makes a post-quantum migration plan, and it writes a CBOM in CycloneDX when you ask for one.",
   "author": {
     "name": "Quantum Sequrity, Inc.",

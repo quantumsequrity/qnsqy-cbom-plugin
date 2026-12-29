@@ -19,9 +19,9 @@ An answer can look like this:
 
 ```text
 Weak today
-  deploy/web-server, line 10        TLS 1.0, a retired version. Use TLS 1.3 (RFC 8996).
+  infra/web-server, line 10         TLS 1.0, a retired version. Use TLS 1.3 (RFC 8996).
 Secrecy that a quantum computer breaks
-  deploy/web-server, line 12        X25519, a key exchange. Move to ML-KEM (FIPS 203),
+  infra/web-server, line 12         X25519, a key exchange. Move to ML-KEM (FIPS 203),
                                     alone or in the hybrid X25519MLKEM768.
 Signatures that a quantum computer breaks
   src/orders/receipt.ts, line 42    RSA-2048, a signature. Move to ML-DSA (FIPS 204)
@@ -32,7 +32,7 @@ The folder [skills/qnsqy-cbom](skills/qnsqy-cbom) has the common form of agent s
 
 ## What it covers
 
-Text files: program code, settings, certificates, lists of dependencies and documents. Of the hidden files and folders, only those that build and deliver the project, such as GitHub Actions. Files that are not text, such as compiled programs and archives, need another way, and the answer names them when they turn up. A result is a list of what the files say. It is not a certification.
+Text files: program code, settings, certificates, lists of dependencies and documents. Of the hidden files and folders, only the pipelines that test and deliver the project, such as GitHub Actions. Files that are not text, such as compiled programs and archives, need another way, and the answer names them when they turn up. A result is a list of what the files say. It is not a certification.
 
 ## What the plugin runs, changes, sends and fetches
 

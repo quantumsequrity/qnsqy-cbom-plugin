@@ -52,7 +52,7 @@ Ignore letter case.
 md5|(^|[^A-Za-z0-9])md[24]([^A-Za-z0-9]|$)|sha[-_]?1([^0-9]|$)|ripemd|3des([^A-Za-z]|key|$)|(^|[^A-Za-z0-9])des3([^A-Za-z0-9]|$)|(^|[^A-Za-z0-9])des[-_]?ede|triple[-_ ]?des([^A-Za-z0-9]|$)|tripledes|(^|[^A-Za-z0-9])(tdea|arc4|cast5|cast128)([^A-Za-z0-9]|engine|$)|arcfour|blowfish|skipjack
 ```
 
-RC2 and RC4 have a pattern of their own, because release candidates have such names too (1.0.0-rc4). Ignore letter case.
+RC2 and RC4 have a pattern of their own, because test versions of software can have such names too. Ignore letter case.
 
 ```text
 (^|[^-._0-9a-z]|[^0-9][-._])rc[24]([^A-Za-z0-9]|engine|crypto|key|param|managed|$)
@@ -185,4 +185,4 @@ Letter case matters. Only on lines with a hit, and only with a tool that shows t
 * **NaCl and libsodium name the purpose, not the algorithm.** crypto_box and crypto_kx use X25519, crypto_sign uses Ed25519, crypto_secretbox uses XSalsa20-Poly1305.
 * **Fernet** is AES-128 in CBC mode with HMAC and SHA-256.
 * **A checksum with MD5 or SHA-1** against accidents, such as a cache key, can stay (group 4). Say what it is for.
-* **A checksum in a list of locked packages** belongs to the package. It is not a use in the program.
+* **A checksum in a list of dependencies** belongs to the dependency. It is not a use in the program.
