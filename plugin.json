@@ -1,6 +1,6 @@
 {
   "name": "qnsqy-cbom",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Open-source plugin (Apache 2.0 license) that finds where classical cryptography is used in your project and names the NIST standardized algorithm to move to. It makes a post-quantum migration plan, and it writes a CBOM in CycloneDX when you ask for one.",
   "author": {
     "name": "Quantum Sequrity, Inc.",
@@ -26,22 +26,22 @@
       "interface": {
         "displayName": "qnsqy-cbom",
         "shortDescription": "Open-source cryptography check",
-        "longDescription": "Open-source plugin (Apache 2.0 license) that finds where classical cryptography is used in your project and names the NIST standardized algorithm to move to. For developers, security teams and auditors who have to move to post-quantum cryptography.\n\nWith this plugin the model reads the files of your project, shows each place with the file and the line, explains it, and says what to use instead: ML-KEM, ML-DSA, SLH-DSA, or a current cipher or hash. It makes a plan for the migration, and it writes a Cryptography Bill of Materials (CBOM) in CycloneDX when you ask for the file.\n\nAsk for:\n- where classical cryptography is being used\n- what is weak today, and what a quantum computer breaks\n- a migration plan that fits the years that your data has to stay secret\n- what is not on the CNSA 2.0 list\n- what is new since the last CBOM\n\nIt reads text files: source code, settings, certificates and lists of dependencies. It changes nothing in your files. Private keys and other files with secrets stay closed. A result is a list of what the files say, and it is not a certification.",
+        "longDescription": "Open-source plugin (Apache 2.0 license) that finds where classical cryptography is used in your project and names the NIST standardized algorithm to move to. For developers, security teams and auditors who have to move to post-quantum cryptography. The model reads the files of your project (program code, settings, certificates, lists of dependencies), shows each place with the file and the line, explains it, and says what to use instead: ML-KEM, ML-DSA, SLH-DSA, or a current cipher or hash. Ask what is weak today, what a quantum computer breaks, what is not on the CNSA 2.0 list, or what is new since the last CBOM. It makes a migration plan that fits the years that your data has to stay secret, and it writes a Cryptography Bill of Materials (CBOM) in CycloneDX when you ask for the file. It changes nothing in your files. Private keys and other files with secrets stay closed. A result is a list of what the files say, and it is not a certification.",
         "developerName": "Quantum Sequrity, Inc.",
         "category": "Security",
         "capabilities": [
-          "Find cryptography in files",
-          "Explain findings",
-          "Write a CBOM in CycloneDX",
-          "Plan the move to post-quantum cryptography"
+          "Cryptography in files, with the line",
+          "Explanation of each finding",
+          "CBOM in CycloneDX",
+          "Plan for the move to post-quantum cryptography"
         ],
         "websiteURL": "https://github.com/quantumsequrity/qnsqy-cbom-plugin",
         "supportURL": "https://github.com/quantumsequrity/qnsqy-cbom-plugin/issues",
         "privacyPolicyURL": "https://github.com/quantumsequrity/qnsqy-cbom-plugin/blob/main/PRIVACY.md",
         "termsOfServiceURL": "https://quantumsequrity.com/terms",
         "defaultPrompt": [
-          "Where is classical cryptography being used in this project?",
-          "Make a migration plan. Our data has to stay secret for 10 years, and the migration takes 3 years.",
+          "Show where classical cryptography is being used in this project.",
+          "We need a migration plan. Our data has to stay secret for 10 years, and the migration takes 3 years.",
           "Is every algorithm here on the CNSA 2.0 list?"
         ],
         "brandColor": "#FF6B00"

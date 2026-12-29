@@ -4,31 +4,29 @@ A Cryptography Bill of Materials (CBOM) is a list of the cryptography in a syste
 
 ## Rules
 
-* One entry for each algorithm in each of its uses, and for each certificate, key and protocol. The places where it was found stand together in `evidence.occurrences`, as the path in the project and the line.
-* Write only what a file says. Leave a field out when you did not read it. Do not fill in a usual key size, curve or date.
-* A library is an entry with the `type` `library`, its name, and its version where the file says it, without `cryptoProperties`. A certificate or a key that a setting only names is an entry too, with the place that names it.
+* One entry for each algorithm in each of its uses, and for each certificate, key and protocol. The places where it was found stand together as occurrences in its evidence, each with the full path in the project and the line.
+* The file holds only what the project says. Leave a field out when you did not read it. Do not fill in a usual key size, curve or date.
+* A library is an entry of the type library, with its name, and with its version where the file says it, without cryptoProperties. A certificate or a key that a setting only names is an entry too, with the place that names it.
 * Leave out passwords, tokens, keys and every other secret. A file with a private key is an entry with its file name only, because it stays closed.
-* The words of `primitive`, `cryptoFunctions`, `assetType` and `type` are fixed by the schema. Use only the words below.
-* `bom-ref` is a name of your choice, once in the file. `dependencies` and the fields that end in `Ref` use it.
-* `aggregate` stays `incomplete`, because only text files were read.
+* The words of the fields primitive, cryptoFunctions, assetType and type are fixed by the schema. Use only the words below.
+* The bom-ref is a name of your choice, once in the file. The field dependencies and the fields that end in Ref use it.
+* The field aggregate stays incomplete, because only text files were read.
 * After writing, read the file once and check that it is correct JSON.
 
 ## Words of the schema
 
-These are the words that you need. The schema has a few more.
+The schema has a few more.
 
-| Field | Words |
-|---|---|
-| `type` of an entry | `cryptographic-asset`, `library` |
-| `assetType` | `algorithm`, `certificate`, `protocol`, `related-crypto-material` |
-| `primitive` | `ae` (authenticated encryption), `block-cipher`, `stream-cipher`, `hash`, `mac`, `kdf`, `signature`, `pke` (encryption with a public key), `key-agree`, `kem`, `drbg`, `xof`, `combiner` (a hybrid), `other`, `unknown` |
-| `mode` | `cbc`, `ecb`, `ccm`, `gcm`, `cfb`, `ofb`, `ctr`, `other`, `unknown` |
-| `padding` | `pkcs1v15`, `oaep`, `pkcs5`, `pkcs7`, `raw`, `other`, `unknown` |
-| `cryptoFunctions` | `generate`, `keygen`, `encrypt`, `decrypt`, `digest`, `tag`, `keyderive`, `sign`, `verify`, `encapsulate`, `decapsulate`, `other`, `unknown` |
-| `type` of a protocol | `tls`, `ssh`, `ipsec`, `ike`, `sstp`, `wpa`, `other`, `unknown` |
-| `type` of related material | `private-key`, `public-key`, `secret-key`, `signature`, `other`, `unknown` |
+* **The type of an entry:** cryptographic-asset, library
+* **The assetType:** algorithm, certificate, protocol, related-crypto-material
+* **The primitive:** ae (authenticated encryption), block-cipher, stream-cipher, hash, mac, kdf, signature, pke (encryption with a public key), key-agree, kem, drbg, xof, combiner (a hybrid), other, unknown
+* **The mode:** cbc, ecb, ccm, gcm, cfb, ofb, ctr, other, unknown
+* **The padding:** pkcs1v15, oaep, pkcs5, pkcs7, raw, other, unknown
+* **The cryptoFunctions:** generate, keygen, encrypt, decrypt, digest, tag, keyderive, sign, verify, encapsulate, decapsulate, other, unknown
+* **The type of a protocol:** tls, ipsec, ike, sstp, wpa, ssh, other, unknown
+* **The type of related material:** private-key, public-key, secret-key, signature, other, unknown
 
-`nistQuantumSecurityLevel` is 0 for everything that a quantum computer breaks. ML-KEM-512 and AES-128 have 1, ML-DSA-44 has 2, ML-KEM-768, ML-DSA-65 and AES-192 have 3, ML-KEM-1024, ML-DSA-87 and AES-256 have 5. The sets of SLH-DSA have 1, 3 or 5 for 128, 192 or 256 in their name. Leave the field out for all others.
+The field nistQuantumSecurityLevel is 0 for everything that a quantum computer breaks. ML-KEM-512 and AES-128 have 1, ML-DSA-44 has 2, ML-KEM-768, ML-DSA-65 and AES-192 have 3, ML-KEM-1024, ML-DSA-87 and AES-256 have 5. The sets of SLH-DSA have 1, 3 or 5 for 128, 192 or 256 in their name. Leave the field out for all others.
 
 Two properties carry the result. `qnsqy-cbom:quantum` stands on each algorithm and says in one word what a quantum computer does to it:
 
@@ -44,15 +42,13 @@ Two properties carry the result. `qnsqy-cbom:quantum` stands on each algorithm a
 
 `qnsqy-cbom:finding` stands on each entry with a finding: the rule, its severity in brackets, the reason, and what to use instead. An entry with two findings has it twice. All that is weak today begins with `weak/`, so that a program can pick it out.
 
-| Group | Severity | Rules |
-|---|---|---|
-| 1 | critical | `weak/des`, `weak/export-cipher`, `weak/no-encryption` (suites with NULL) |
-| 1 | high | `weak/triple-des`, `weak/rc2`, `weak/rc4`, `weak/broken-hash` (MD2, MD4, MD5), `weak/sha1-signature`, `weak/key-size`, `weak/curve`, `weak/rsa-without-padding`, `weak/protocol-version`, `weak/no-authentication` (suites with anon), `weak/random-generator`, `weak/password-hash`, `weak/key-derivation` |
-| 1 | medium | `weak/ecb`, `weak/legacy-cipher` (Blowfish, CAST5, IDEA), `weak/dsa`, `weak/rsa-encryption-padding`, `weak/key-exchange` (TLS_RSA_WITH, TLS_DHE, SSH with SHA-1) |
-| 2 | high | `quantum/harvest-now-decrypt-later` |
-| 3 | medium | `quantum/signature` |
-| 4, with an end date | low | `lifecycle/hash-function-ends` |
-| not read | medium | `review/not-identified` |
+* **Group 1, critical:** `weak/des`, `weak/export-cipher`, `weak/no-encryption` (suites with NULL)
+* **Group 1, high:** `weak/triple-des`, `weak/rc2`, `weak/rc4`, `weak/broken-hash` (MD2, MD4, MD5), `weak/sha1-signature`, `weak/key-size`, `weak/curve`, `weak/rsa-without-padding`, `weak/protocol-version`, `weak/no-authentication` (suites with anon), `weak/random-generator`, `weak/password-hash`, `weak/key-derivation`
+* **Group 1, medium:** `weak/ecb`, `weak/legacy-cipher` (Blowfish, CAST5, IDEA), `weak/dsa`, `weak/rsa-encryption-padding`, `weak/key-exchange` (TLS_RSA_WITH, TLS_DHE, SHA-1 in SSH)
+* **Group 2, high:** `quantum/harvest-now-decrypt-later`
+* **Group 3, medium:** `quantum/signature`
+* **Group 4 with an end date, low:** `lifecycle/hash-function-ends`
+* **Not read, medium:** `review/not-identified`
 
 ## Example
 
@@ -78,8 +74,8 @@ Two properties carry the result. `qnsqy-cbom:quantum` stands on each algorithm a
       },
       "evidence": {
         "occurrences": [
-          { "location": "src/orders/receipt.py", "line": 42 },
-          { "location": "src/orders/archive.py", "line": 17 }
+          { "location": "src/orders/receipt.ts", "line": 42 },
+          { "location": "src/orders/archive.ts", "line": 17 }
         ]
       },
       "properties": [
@@ -154,10 +150,10 @@ Two properties carry the result. `qnsqy-cbom:quantum` stands on each algorithm a
     {
       "type": "cryptographic-asset",
       "bom-ref": "server-certificate",
-      "name": "shop.example",
+      "name": "Example Shop",
       "cryptoProperties": {
         "assetType": "certificate",
-        "certificateProperties": { "subjectName": "CN=shop.example", "notValidAfter": "2031-01-01T00:00:00Z", "signatureAlgorithmRef": "rsa-2048-signature", "certificateFormat": "X.509" }
+        "certificateProperties": { "subjectName": "CN=Example Shop", "notValidAfter": "2031-01-01T00:00:00Z", "signatureAlgorithmRef": "rsa-2048-signature", "certificateFormat": "X.509" }
       },
       "evidence": { "occurrences": [{ "location": "deploy/certificates/shop", "line": 1 }] }
     }
