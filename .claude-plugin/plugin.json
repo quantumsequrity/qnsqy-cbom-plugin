@@ -1,17 +1,17 @@
 {
   "name": "qnsqy-cbom",
   "displayName": "qnsqy-cbom",
-  "version": "1.0.2",
-  "description": "Finds where classical cryptography is used in your files, says what to use instead, and writes a CBOM and a post-quantum migration plan. Offline and open source.",
+  "version": "1.1.0",
+  "description": "Open-source plugin (Apache 2.0 license) that finds where classical cryptography is used in your project and names the NIST standardized algorithm to move to. It makes a post-quantum migration plan, and it writes a CBOM in CycloneDX when you ask for one.",
   "author": {
     "name": "Quantum Sequrity, Inc.",
     "email": "support@quantumsequrity.com",
     "url": "https://quantumsequrity.com"
   },
-  "homepage": "https://github.com/quantumsequrity/qnsqy-cbom",
+  "homepage": "https://github.com/quantumsequrity/qnsqy-cbom-plugin",
   "repository": "https://github.com/quantumsequrity/qnsqy-cbom-plugin",
-  "documentationUrl": "https://github.com/quantumsequrity/qnsqy-cbom/blob/main/docs/GUIDE.md",
-  "supportUrl": "https://github.com/quantumsequrity/qnsqy-cbom/issues",
+  "documentationUrl": "https://github.com/quantumsequrity/qnsqy-cbom-plugin/blob/main/README.md",
+  "supportUrl": "https://github.com/quantumsequrity/qnsqy-cbom-plugin/issues",
   "privacyPolicyUrl": "https://github.com/quantumsequrity/qnsqy-cbom-plugin/blob/main/PRIVACY.md",
   "license": "Apache-2.0",
   "keywords": ["cbom", "cryptography", "post-quantum", "pqc", "cyclonedx", "ml-kem", "ml-dsa", "cnsa-2.0", "security"]

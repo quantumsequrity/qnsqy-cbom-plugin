@@ -1,6 +1,6 @@
 {
   "name": "qnsqy-cbom",
-  "description": "qnsqy-cbom, the open-source CBOM tool of Quantum Sequrity, for AI agents.",
+  "description": "Open-source plugin (Apache 2.0 license) that finds where classical cryptography is used in your project and names the NIST standardized algorithm to move to. Made by Quantum Sequrity.",
   "owner": {
     "name": "Quantum Sequrity, Inc.",
     "email": "support@quantumsequrity.com"
