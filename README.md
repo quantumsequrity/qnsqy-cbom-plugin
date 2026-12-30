@@ -30,6 +30,17 @@ Signatures that a quantum computer breaks
 
 The folder [skills/qnsqy-cbom](skills/qnsqy-cbom) has the common form of agent skills: one skill file and its pages of reference.
 
+## Add it to Codex
+
+Two commands in a terminal add the plugin. They need Git and a current version of the Codex CLI.
+
+```bash
+codex plugin marketplace add quantumsequrity/qnsqy-cbom-plugin
+codex plugin add qnsqy-cbom@qnsqy-cbom
+```
+
+The first one lets Codex fetch this repository, and the second one adds the plugin. Then start a new Codex session in your project and name the skill in your question, for example, "Use the skill qnsqy-cbom and show where classical cryptography is being used in this project."
+
 ## What it covers
 
 Text files: program code, settings, certificates, lists of dependencies and documents. Of the hidden files and folders, only the pipelines that test and deliver the project, such as GitHub Actions. Files that are not text, such as compiled programs and archives, need another way, and the answer names them when they turn up. A result is a list of what the files say. It is not a certification.
