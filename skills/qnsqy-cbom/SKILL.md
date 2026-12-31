@@ -45,13 +45,13 @@ The page [what to use instead](references/what-to-use-instead.md) names what is 
 
 ## 4. The plan
 
-Give the steps in the order of the groups. Inside a group, begin with what others can reach over a network, and with what one changed line repairs. Each step names the place, the reason, how it is changed (a line of code, a setting, a new key, a new certificate), what to move to, what has to change together with it, and what is still open.
+Give the steps in the order of the groups. Inside a group, begin with curves below 384 bits, such as P-256 and Ed25519, because NIST disallows them first. Then comes what others can reach over a network, and what one changed line repairs. Each step names the place, the reason, how it is changed (a line of code, a setting, a new key, a new certificate), what to move to, what has to change together with it, and what is still open.
 
 The years need two numbers: how long the data has to stay secret, and how long the migration may take. If the user has not said them, give the steps first and ask at the end. Then work it out like this:
 
 * This year plus the years of the migration is the last year in which data is written under the old algorithms. That year plus the years of secrecy is the year until which that data has to stay secret.
-* That year is compared with 2035, the year after which NIST no longer allows RSA and elliptic curves, or with a year that the user names. If it is later, say by how many years.
-* 2035, or the year of the user, minus the years of secrecy is the year by which the migration has to be finished. If that year has passed, data that is recorded today has to stay secret for longer than the old algorithms are allowed.
+* That year is compared with 2032, the year after which NIST plans to disallow RSA and elliptic curves in general, or with a year that the user names. If it is later, say by how many years.
+* 2032, or the year of the user, minus the years of secrecy is the year by which the migration has to be finished. If that year has passed, data that is recorded today has to stay secret for longer than the old algorithms are allowed.
 
 This is a calculation with the user's numbers, not a forecast. Say so in the answer.
 
